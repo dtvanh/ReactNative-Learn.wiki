@@ -58,5 +58,40 @@ Navigation is a skeleton of the app, so you need to pay much attention to it in 
 
 ## Use "useNativeDriver" for animations where possible
 
-## Do not place all bets on JS
+React Native introduces great Animated library out of the box. But how it works ?
 
+Let’s take a look at this example.
+
+```jsx
+Animated.timing(this.state.translateX, {
+  toValue: 10,
+  duration: 1000
+}).start()
+```
+
+this will do all calculations in JS thread - it means you can’t do any other calculations in JS during the animation. In most cases this limitation will hinder and will drop JS thread’s FPS. How to solve this problem?
+
+The code above uses JS driver and here’s a breakdown of the steps for an animation and where it happens:
+
+1. JavaScript driver uses requestAnimationFrame to execute on every frame
+1. Intermediate values are calculated and passed to the View
+1. The View is updated using setNativeProps
+1. JS sends this changes to the native environment through the bridge
+1. Native updates UIView or android.View
+
+But started from 0.42 react native introduced a new way to pass all work to the native side. It doesn't freeze JS thread and doesn't drop UI FPS, so you get smooth animations. Is there anything else you need to make you happy :) ?
+
+It’s super easy to pass all work to the native
+
+```jsx
+Animated.timing(this.state.translateX, {
+  toValue: 10,
+  duration: 1000,
+  useNativeDriver: true // <--- add this line
+}).start()
+```
+
+## Do not place all bets on JS
+JavaScript is fast, but Java/Objc/Swift are faster especially for heavy calculations. So if your app is getting too slow due to some calculations and you can’t see any easy way to do it in JS - probably you should do it in the native environment with some 10 lines of code.
+
+How would you add a video processing ability to your app, you know, simple things like trimming, compressing and adding filters? Initially, we did it in the WebView using Canvas, since there wasn't any other way to do that in JS. The result was horrible because we couldn't retain FPS on the level. We got 5-10 frames per second, which is a total disaster.
