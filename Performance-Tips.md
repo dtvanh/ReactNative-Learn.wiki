@@ -20,14 +20,22 @@ One of the most common issues is to not implement this lifecycle, diff state and
 ## Attach a key associated with your object
 	
 	```jsx
-	function UsersList() { 
-		return ( 
-			<View> 
-				{this.state.users.map((user, i) => <User {...user} key={i} />)} 
-			</View> 
-		);	
-	}
-	```
+    // bad
+    const Listing = React.createClass({
+      // ...
+      render() {
+        return <div>{this.state.hello}</div>;
+      }
+    });
+
+    // good
+    class Listing extends React.Component {
+      // ...
+      render() {
+        return <div>{this.state.hello}</div>;
+      }
+    }
+    ```
 	
 	What happens when we sort, for instance, "users" array or add/remove a new user object to the array from the middle?
 
