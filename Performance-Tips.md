@@ -3,7 +3,7 @@
 ## Table of Contents
 
   1. [Under the hood of react native?](#under-the-hood-of-react-native)
-  1. [Use shouldComponentUpdate?](#use-should-component-update)
+  1. [Use shouldComponentUpdate?](#use-shouldcomponentupdate)
   
   
 ## Under the hood of react native?
