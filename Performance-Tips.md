@@ -25,5 +25,5 @@
 
 ## Use "useNativeDriver" for animations where possible
 
-## Do not place all bets on JS](#do-not-place-all-bets-on-js
+## Do not place all bets on JS
 
